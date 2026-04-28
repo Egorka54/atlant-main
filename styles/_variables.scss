@@ -1,0 +1,25 @@
+@use 'helpers' as *;
+
+:root {
+  --color-dark: #101113;
+  --color-white: #fcfaf5;
+  --color-panel: #ffffff;
+  --color-green: #8ce56d;
+  --color-green-dark: #5eb347;
+  --color-light: #1b1d21;
+  --color-silver: #636670;
+  --color-silver-10: rgba(16, 17, 19, 0.1);
+  --color-border: rgba(16, 17, 19, 0.12);
+  --color-beige: #efe7db;
+  --color-beige-dark: #e4d7c5;
+  --color-warning: #f0a52e;
+  --color-error: #d95c4e;
+  --shadow: 0 #{rem(24)} #{rem(60)} rgba(16, 17, 19, 0.08);
+  --radius: #{rem(32)};
+  --radius-small: #{rem(20)};
+  --container-width: min(#{rem(1280)}, calc(100vw - #{rem(48)}));
+  --border: #{rem(1)} solid var(--color-border);
+  --font-family-base: 'Inter', sans-serif;
+  --font-family-accent: 'Kumbh Sans', sans-serif;
+  --transition-duration: 0.2s;
+}

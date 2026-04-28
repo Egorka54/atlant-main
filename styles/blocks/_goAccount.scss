@@ -1,0 +1,63 @@
+@use '../helpers' as *;
+
+.goAccount {
+  width: 100%;
+  margin-top: rem(112);
+
+  &__inner {
+    width: var(--container-width);
+    margin-inline: auto;
+    padding: rem(36);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: rem(32);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(16, 17, 19, 0.98), rgba(44, 46, 52, 0.92));
+    box-shadow: var(--shadow);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h1 {
+      margin: 0;
+      color: var(--color-white);
+    }
+
+    p {
+      margin: rem(18) 0 0;
+      color: rgba(252, 250, 245, 0.7);
+    }
+
+    &-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: rem(16);
+      margin-top: rem(32);
+
+      button {
+        border: none;
+      }
+    }
+  }
+
+  &__photo {
+    width: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--radius) - #{rem(8)});
+
+    img {
+      width: 100%;
+      height: 100%;
+      min-height: rem(360);
+      object-fit: cover;
+    }
+  }
+}

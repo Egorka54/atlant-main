@@ -1,0 +1,23 @@
+@use 'normalize';
+@use 'fonts';
+@use 'variables';
+@use 'utils';
+@use 'globals';
+
+@use 'blocks/page';
+@use 'blocks/system';
+@use 'blocks/header';
+@use 'blocks/first';
+@use 'blocks/advantages';
+@use 'blocks/numbers';
+@use 'blocks/opportunity';
+@use 'blocks/gallery';
+@use 'blocks/tariffs';
+@use 'blocks/comment';
+@use 'blocks/goAccount';
+@use 'blocks/footer';
+@use 'blocks/company-page';
+@use 'blocks/tariffs-page';
+@use 'blocks/team-page';
+@use 'blocks/cart-page';
+@use 'blocks/admin-page';

@@ -1,0 +1,67 @@
+@use '../helpers' as *;
+
+.opportunity {
+  width: 100%;
+  margin-top: rem(112);
+
+  &__inner {
+    width: var(--container-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(32);
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(12);
+
+    h1 {
+      margin: 0;
+    }
+
+    p {
+      max-width: rem(700);
+      margin: 0;
+    }
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(20);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+
+    &-element {
+      padding: rem(28);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: rem(18);
+      border: var(--border);
+      border-radius: var(--radius-small);
+      background-color: rgba(255, 255, 255, 0.86);
+
+      img {
+        height: rem(48);
+        width: rem(48);
+      }
+
+      h3 {
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+  }
+
+  &__button {
+    display: flex;
+  }
+}

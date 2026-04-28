@@ -1,0 +1,79 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" href="./index.html" aria-label="Atlant Gym">
+      <img src="./icons/logo.svg" alt="Atlant Gym">
+      <div class="header__logo-text">
+        <strong>Atlant Gym</strong>
+        <span>Самара · 24/7</span>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__button" data-js-nav-link="company" href="./about.html">О компании</a>
+      <a class="nav__button" data-js-nav-link="tariffs" href="./tariffs.html">Абонементы</a>
+      <a class="nav__button" data-js-nav-link="team" href="./team.html">Команда</a>
+      <a class="nav__button" data-js-nav-link="cart" href="./cart.html">
+        Корзина
+        <span class="nav__badge" data-js-cart-count>0</span>
+      </a>
+      <a class="nav__button visually-hidden" data-js-nav-link="admin" data-js-admin-link href="./admin.html">Админ</a>
+    </nav>
+
+    <div class="authorization" data-js-auth-guest>
+      <button class="authorization__login" type="button" data-js-auth-open="login">Вход</button>
+      <button class="authorization__signup" type="button" data-js-auth-open="register">Регистрация</button>
+    </div>
+
+    <div class="authorization authorization--profile visually-hidden" data-js-auth-user>
+      <div class="authorization__profile">
+        <span class="authorization__user-name" data-js-user-name></span>
+        <span class="authorization__user-role" data-js-user-role></span>
+      </div>
+      
+      <button class="authorization__logout" type="button" data-js-logout-button>Выйти</button>
+    </div>
+
+    <button class="burger_button" type="button" data-js-burger-button aria-label="Открыть меню">
+      <img src="./icons/burger-button.svg" alt="">
+    </button>
+  </div>
+
+  <div class="header__overlay visually-hidden" data-js-header-overlay>
+    <a class="header__logo" href="./index.html" aria-label="Atlant Gym">
+      <img src="./icons/logo.svg" alt="Atlant Gym">
+      <div class="header__logo-text">
+        <strong>Atlant Gym</strong>
+        <span>Самара · 24/7</span>
+      </div>
+    </a>
+
+    <nav class="nav-overlay" aria-label="Мобильная навигация">
+      <a class="nav-overlay__button" data-js-nav-link="home" data-js-overlay-link href="./index.html">Главная</a>
+      <a class="nav-overlay__button" data-js-nav-link="company" data-js-overlay-link href="./about.html">О компании</a>
+      <a class="nav-overlay__button" data-js-nav-link="tariffs" data-js-overlay-link href="./tariffs.html">Абонементы</a>
+      <a class="nav-overlay__button" data-js-nav-link="team" data-js-overlay-link href="./team.html">Команда</a>
+      <a class="nav-overlay__button" data-js-nav-link="cart" data-js-overlay-link href="./cart.html">
+        Корзина
+        <span class="nav__badge" data-js-cart-count>0</span>
+      </a>
+      <a class="nav-overlay__button visually-hidden" data-js-nav-link="admin" data-js-admin-link data-js-overlay-link href="./admin.html">Админ</a>
+    </nav>
+
+    <div class="authorization-overlay" data-js-auth-guest>
+      <button class="authorization-overlay__login" type="button" data-js-auth-open="login">Войти</button>
+      <button class="authorization-overlay__signup" type="button" data-js-auth-open="register">Создать аккаунт</button>
+    </div>
+
+    <div class="authorization-overlay authorization-overlay--profile visually-hidden" data-js-auth-user>
+      <div class="authorization-overlay__profile">
+        <span data-js-user-name></span>
+        <span data-js-user-role></span>
+      </div>
+      <button class="authorization-overlay__logout" type="button" data-js-logout-button>Выйти</button>
+    </div>
+
+    <button class="exit" type="button" data-js-overlay-exit aria-label="Закрыть меню">
+      <img src="./icons/Exit.svg" alt="">
+    </button>
+  </div>
+</header>

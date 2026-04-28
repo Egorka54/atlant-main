@@ -1,0 +1,116 @@
+@use '../helpers' as *;
+
+.cart-page {
+  width: 100%;
+  margin-top: rem(112);
+
+  &__inner {
+    width: var(--container-width);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: rem(24);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(18);
+  }
+
+  &__item,
+  &__empty,
+  &__summary {
+    padding: rem(28);
+    border: var(--border);
+    border-radius: var(--radius-small);
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow);
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    gap: rem(20);
+
+    @include mobile {
+      flex-direction: column;
+    }
+
+    h3,
+    p,
+    strong {
+      margin: 0;
+    }
+  }
+
+  &__item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: rem(12);
+
+    @include mobile {
+      align-items: flex-start;
+    }
+
+    button {
+      min-height: rem(42);
+      padding-inline: rem(16);
+      border-radius: rem(999);
+      border: var(--border);
+      background-color: transparent;
+    }
+  }
+
+  &__summary {
+    position: sticky;
+    top: rem(120);
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+    height: fit-content;
+
+    h2,
+    p {
+      margin: 0;
+    }
+  }
+
+  &__summary-total {
+    padding: rem(18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: rem(20);
+    background-color: rgba(239, 231, 219, 0.65);
+
+    strong {
+      color: var(--color-green-dark);
+      font-size: rem(24);
+    }
+  }
+
+  &__summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: rem(12);
+
+    button {
+      min-height: rem(50);
+      border-radius: rem(999);
+      border: none;
+      background-color: var(--color-dark);
+      color: var(--color-white);
+
+      &:first-child {
+        background-color: transparent;
+        color: var(--color-dark);
+        border: var(--border);
+      }
+    }
+  }
+}

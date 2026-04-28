@@ -1,0 +1,131 @@
+@use '../helpers' as *;
+
+.team-page,
+.team-cta {
+  width: 100%;
+  margin-top: rem(112);
+}
+
+.team-page__inner,
+.team-cta__inner {
+  width: var(--container-width);
+  margin-inline: auto;
+}
+
+.team-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: rem(20);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.team-card {
+  border: var(--border);
+  border-radius: var(--radius-small);
+  background-color: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+
+  &.is-active {
+    .team-card__details {
+      grid-template-rows: 1fr;
+      padding-bottom: rem(22);
+    }
+
+    .team-card__action {
+      background-color: var(--color-dark);
+      color: var(--color-white);
+    }
+  }
+}
+
+.team-card__button {
+  width: 100%;
+  padding: rem(24);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: rem(16);
+  border: none;
+  background-color: transparent;
+  text-align: left;
+}
+
+.team-card__avatar {
+  width: rem(56);
+  height: rem(56);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(140, 229, 109, 0.2);
+  color: var(--color-green-dark);
+  font-weight: 700;
+}
+
+.team-card__summary {
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    margin-top: rem(6);
+  }
+}
+
+.team-card__action {
+  padding: rem(10) rem(14);
+  border-radius: rem(999);
+  background-color: rgba(16, 17, 19, 0.06);
+  color: var(--color-dark);
+  font-size: rem(14);
+  font-weight: 600;
+  transition-duration: 0.3s;
+}
+
+.team-card__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-inline: rem(24);
+
+  p {
+    overflow: hidden;
+    margin: 0 0 rem(12);
+  }
+}
+
+.team-cta__inner {
+  padding: rem(36);
+  border-radius: var(--radius);
+  border: var(--border);
+  background: linear-gradient(135deg, rgba(239, 231, 219, 0.86), rgba(255, 255, 255, 0.96));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: rem(24);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.team-cta__content {
+  display: flex;
+  flex-direction: column;
+  gap: rem(14);
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+.team-cta__actions {
+  display: flex;
+  align-items: center;
+  gap: rem(14);
+  flex-wrap: wrap;
+}

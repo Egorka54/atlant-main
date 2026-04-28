@@ -1,0 +1,92 @@
+@use '../helpers' as *;
+
+.first {
+  width: 100%;
+  padding-top: rem(24);
+
+  &__inner {
+    width: var(--container-width);
+    margin-inline: auto;
+    padding: rem(36);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(239, 231, 219, 0.88), rgba(252, 250, 245, 0.98));
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    column-gap: rem(32);
+    align-items: center;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      row-gap: rem(24);
+    }
+
+    @include mobile {
+      width: calc(100vw - #{rem(24)});
+      padding: rem(20);
+    }
+  }
+
+  &__description {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+
+    &-heading {
+      h1 {
+        margin: 0;
+      }
+    }
+
+    &-text {
+      p {
+        max-width: rem(580);
+        margin: 0;
+      }
+    }
+
+    &-buttons {
+      display: flex;
+      align-items: center;
+      gap: rem(16);
+
+      @include mobile {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button {
+        min-width: rem(190);
+      }
+    }
+  }
+
+  &__img {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: calc(var(--radius) - #{rem(8)});
+
+    img {
+      width: 100%;
+      min-height: rem(520);
+      object-fit: cover;
+
+      @include mobile {
+        min-height: rem(340);
+      }
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    left: rem(24);
+    bottom: rem(24);
+    padding: rem(12) rem(18);
+    border-radius: rem(999);
+    background-color: rgba(16, 17, 19, 0.78);
+    color: var(--color-white);
+    backdrop-filter: blur(rem(8));
+  }
+}

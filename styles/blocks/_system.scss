@@ -1,0 +1,155 @@
+@use '../helpers' as *;
+
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(16, 17, 19, 0.55);
+  }
+
+  &__window {
+    position: relative;
+    width: min(#{rem(520)}, calc(100vw - #{rem(24)}));
+    margin: 10vh auto 0;
+    padding: rem(32);
+    border-radius: var(--radius);
+    background-color: var(--color-panel);
+    box-shadow: var(--shadow);
+
+    @include mobile {
+      padding: rem(22);
+    }
+  }
+
+  &__close {
+    position: absolute;
+    bottom: rem(10);
+    left: 90%;
+    width: rem(40);
+    height: rem(40);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: rem(999);
+    border: none;
+    background-color: var(--color-dark);
+
+    img {
+      width: rem(18);
+      height: rem(18);
+    }
+  }
+
+  &__switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: rem(10);
+
+    button {
+      min-height: rem(48);
+      border-radius: rem(999);
+      border: var(--border);
+      background-color: transparent;
+
+      &.is-active {
+        background-color: var(--color-dark);
+        color: var(--color-white);
+        border-color: var(--color-dark);
+      }
+    }
+  }
+
+  &__status {
+    min-height: rem(24);
+    margin: rem(16) 0 0;
+    color: var(--color-error);
+
+    &[data-type='success'] {
+      color: var(--color-green-dark);
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    margin-top: rem(12);
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+
+    span {
+      font-weight: 600;
+      color: var(--color-dark);
+    }
+
+    input,
+    textarea,
+    select {
+      min-height: rem(50);
+      padding: rem(14) rem(16);
+      border-radius: rem(16);
+      border: var(--border);
+      background-color: rgba(239, 231, 219, 0.35);
+    }
+  }
+
+  &__submit {
+    min-height: rem(52);
+    border-radius: rem(999);
+    border: none;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    font-weight: 600;
+  }
+}
+
+.toast {
+  position: fixed;
+  right: rem(24);
+  bottom: rem(24);
+  z-index: 60;
+  width: min(#{rem(360)}, calc(100vw - #{rem(24)}));
+  padding: rem(18) rem(20);
+  border: var(--border);
+  border-radius: rem(20);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 rem(12);
+  transition-duration: var(--transition-duration);
+
+  strong {
+    color: var(--color-dark);
+  }
+
+  p {
+    margin: rem(6) 0 0;
+  }
+
+  &[data-type='error'] {
+    border-color: rgba(217, 92, 78, 0.4);
+  }
+
+  &[data-type='warning'] {
+    border-color: rgba(240, 165, 46, 0.4);
+  }
+
+  &[data-type='success'] {
+    border-color: rgba(94, 179, 71, 0.32);
+  }
+
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+}

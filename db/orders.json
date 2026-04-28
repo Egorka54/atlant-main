@@ -1,0 +1,17 @@
+[
+  {
+    "id": "order-demo-001",
+    "userId": "admin-001",
+    "fullName": "Егор Лесных",
+    "phone": "+7 (999) 120-44-01",
+    "items": [
+      {
+        "id": "plus-month",
+        "title": "Месяц+",
+        "price": 4500
+      }
+    ],
+    "total": 4500,
+    "createdAt": "2026-04-10T08:45:00.000Z"
+  }
+]

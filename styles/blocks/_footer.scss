@@ -1,0 +1,138 @@
+@use '../helpers' as *;
+
+.footer {
+  width: 100%;
+  margin-top: rem(112);
+  padding-bottom: rem(32);
+
+  &__inner {
+    width: var(--container-width);
+    margin-inline: auto;
+  }
+
+  &__body {
+    width: 100%;
+    padding: rem(32);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 2fr;
+    gap: rem(24);
+    border: var(--border);
+    border-radius: var(--radius);
+    background-color: rgba(255, 255, 255, 0.88);
+    box-shadow: var(--shadow);
+
+    @include tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+
+    h4 {
+      margin: 0 0 rem(16);
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+
+      li {
+        margin-bottom: rem(15);
+      }
+    }
+
+    .logo {
+      img {
+        width: rem(102);
+        height: rem(80);
+        margin-bottom: rem(18);
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .nav,
+    .socials {
+      a {
+        color: var(--color-silver);
+      }
+    }
+
+    .mailing {
+      width: 100%;
+
+      form {
+        display: flex;
+        gap: rem(12);
+
+        @include mobile {
+          flex-direction: column;
+        }
+
+        .input1 {
+          flex: 1 1 auto;
+          min-height: rem(48);
+          border-radius: rem(999);
+          border: var(--border);
+          padding-inline: rem(18);
+        }
+
+        button {
+          min-width: rem(88);
+          min-height: rem(48);
+          border-radius: rem(999);
+          border: none;
+          background-color: var(--color-dark);
+          color: var(--color-white);
+        }
+      }
+
+      .p2 {
+        font-size: rem(13);
+        margin-top: rem(12);
+      }
+    }
+  }
+
+  &__bottom {
+    width: var(--container-width);
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: rem(24);
+    margin-top: rem(24);
+    padding-inline: rem(12);
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: rem(16);
+
+      p {
+        margin: 0;
+      }
+    }
+
+    &-img {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      column-gap: rem(12);
+
+      img {
+        width: rem(24);
+        height: rem(24);
+      }
+    }
+  }
+}

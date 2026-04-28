@@ -1,0 +1,40 @@
+[
+  {
+    "id": "user-moh8nr3t-qwuxty",
+    "fullName": "Топилин Владислав Олегович",
+    "phone": "+79179593454",
+    "email": "samara@mail.ru",
+    "telegram": "@samara",
+    "password": "user123",
+    "role": "user",
+    "purchaseHistory": [],
+    "createdAt": "2026-04-27T13:34:16.313Z"
+  },
+  {
+    "id": "admin-001",
+    "fullName": "Егор Лесных",
+    "phone": "+7 (999) 120-44-01",
+    "email": "admin@atlant.local",
+    "telegram": "@atlant_admin",
+    "password": "admin123",
+    "role": "admin",
+    "purchaseHistory": [
+      "order-demo-001"
+    ],
+    "createdAt": "2026-04-01T10:00:00.000Z"
+  },
+  {
+    "id": "user-001",
+    "fullName": "Мария Белова",
+    "phone": "+7 (927) 220-55-30",
+    "email": "client@atlant.local",
+    "telegram": "@maria_fit",
+    "password": "user123",
+    "role": "user",
+    "purchaseHistory": [
+      "order-moh8jn3h-0wfbic",
+      "order-moda3o8q-xos5u6"
+    ],
+    "createdAt": "2026-04-12T14:30:00.000Z"
+  }
+]

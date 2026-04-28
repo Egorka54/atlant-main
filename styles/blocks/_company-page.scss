@@ -1,0 +1,187 @@
+@use '../helpers' as *;
+
+.company-news,
+.company-services,
+.company-benefits,
+.company-story {
+  width: 100%;
+  margin-top: rem(112);
+}
+
+.company-news__inner,
+.company-services__inner,
+.company-benefits__inner,
+.company-story__inner {
+  width: var(--container-width);
+  margin-inline: auto;
+}
+
+.company-news__heading,
+.company-services__heading {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+  margin-bottom: rem(32);
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  p {
+    max-width: rem(720);
+  }
+}
+
+.company-news__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: rem(20);
+
+  @include laptop {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.company-news__card {
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-small);
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+
+  img {
+    width: 100%;
+    height: rem(220);
+    object-fit: cover;
+  }
+}
+
+.company-news__card-body {
+  padding: rem(24);
+
+  h3 {
+    margin: rem(14) 0 rem(12);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.company-news__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: rem(12);
+  color: var(--color-silver);
+  font-size: rem(14);
+}
+
+.company-news__fallback {
+  margin: 0;
+}
+
+.company-services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: rem(20);
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.company-services__card,
+.company-benefits__item,
+.company-story__card {
+  padding: rem(24);
+  border: var(--border);
+  border-radius: var(--radius-small);
+  background-color: rgba(255, 255, 255, 0.92);
+
+  h3 {
+    margin: 0 0 rem(12);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.company-benefits__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: rem(32);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.company-benefits__content {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+.company-benefits__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: rem(18);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.company-benefits__image {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: rem(420);
+    object-fit: cover;
+  }
+}
+
+.company-story__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: rem(32);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.company-story__content {
+  display: flex;
+  flex-direction: column;
+  gap: rem(18);
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+.company-story__cards {
+  display: grid;
+  gap: rem(18);
+}

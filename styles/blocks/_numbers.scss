@@ -1,0 +1,80 @@
+@use '../helpers' as *;
+
+.numbers {
+  width: 100%;
+  margin-top: rem(112);
+
+  &__inner {
+    width: var(--container-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(32);
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: rem(12);
+
+    h1,
+    h2 {
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: rem(620);
+    }
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    column-gap: rem(32);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      row-gap: rem(24);
+    }
+
+    &-img {
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &-cards {
+      display: grid;
+      gap: rem(20);
+
+      .body__card {
+        width: 100%;
+        min-height: rem(170);
+        padding: rem(28);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border: var(--border);
+        border-radius: var(--radius-small);
+        background: linear-gradient(180deg, rgba(140, 229, 109, 0.08), rgba(255, 255, 255, 0.95));
+
+        h3 {
+          margin-bottom: rem(30);
+          color: var(--color-green-dark);
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+    }
+  }
+}

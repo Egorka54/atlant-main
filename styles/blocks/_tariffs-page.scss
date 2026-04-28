@@ -1,0 +1,134 @@
+@use '../helpers' as *;
+
+.compare-table,
+.tariffs-benefits,
+.faq {
+  width: 100%;
+  margin-top: rem(112);
+}
+
+.compare-table__inner,
+.tariffs-benefits__inner,
+.faq__inner {
+  width: var(--container-width);
+  margin-inline: auto;
+}
+
+.compare-table__heading,
+.tariffs-benefits__heading,
+.faq__heading {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+  margin-bottom: rem(32);
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+.compare-table__wrapper {
+  overflow-x: auto;
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.compare-table__table {
+  width: 100%;
+  min-width: rem(760);
+
+  th,
+  td {
+    padding: rem(18) rem(20);
+    text-align: left;
+    border-bottom: var(--border);
+  }
+
+  thead th {
+    background-color: rgba(239, 231, 219, 0.65);
+    color: var(--color-dark);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.tariffs-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: rem(20);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tariffs-benefits__card {
+  padding: rem(24);
+  border: var(--border);
+  border-radius: var(--radius-small);
+  background-color: rgba(255, 255, 255, 0.92);
+
+  h3 {
+    margin: 0 0 rem(12);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.faq__list {
+  display: grid;
+  gap: rem(16);
+}
+
+.faq__item {
+  border: var(--border);
+  border-radius: var(--radius-small);
+  background-color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+
+  &.is-active {
+    .faq__content {
+      grid-template-rows: 1fr;
+      padding-bottom: rem(20);
+    }
+  }
+}
+
+.faq__button {
+  width: 100%;
+  min-height: rem(72);
+  padding: rem(22) rem(24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  color: var(--color-dark);
+  font-weight: 600;
+  transition-duration: var(--transition-duration);
+
+  &:hover {
+    background-color: var(--color-green);
+    opacity: 0.7;
+  }
+}
+
+.faq__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-inline: rem(24);
+  transition-duration: var(--transition-duration);
+
+  p {
+    overflow: hidden;
+    margin: 0;
+  }
+}

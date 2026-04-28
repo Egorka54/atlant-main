@@ -1,0 +1,64 @@
+<div class="auth-modal visually-hidden" data-js-auth-modal>
+  <div class="auth-modal__backdrop" data-js-auth-close></div>
+
+  <div class="auth-modal__window" role="dialog" aria-modal="true" aria-label="Авторизация">
+    <button class="auth-modal__close" type="button" data-js-auth-close aria-label="Закрыть">
+      <img src="./icons/Exit.svg" alt="">
+    </button>
+
+    <div class="auth-modal__switcher">
+      <button class="is-active" type="button" data-js-auth-tab="login">Вход</button>
+      <button type="button" data-js-auth-tab="register">Регистрация</button>
+    </div>
+
+    <p class="auth-modal__status" data-js-auth-status></p>
+
+    <form class="auth-modal__form" data-js-auth-form="login">
+      <label class="auth-modal__field">
+        <span>Email</span>
+        <input type="email" name="email" placeholder="client@atlant.local" required>
+      </label>
+
+      <label class="auth-modal__field">
+        <span>Пароль</span>
+        <input type="password" name="password" placeholder="Введите пароль" required>
+      </label>
+
+      <button class="auth-modal__submit" type="submit">Войти</button>
+    </form>
+
+    <form class="auth-modal__form visually-hidden" data-js-auth-form="register">
+      <label class="auth-modal__field">
+        <span>ФИО</span>
+        <input type="text" name="fullName" placeholder="Имя и фамилия" required>
+      </label>
+
+      <label class="auth-modal__field">
+        <span>Телефон</span>
+        <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+      </label>
+
+      <label class="auth-modal__field">
+        <span>Email</span>
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </label>
+
+      <label class="auth-modal__field">
+        <span>Telegram</span>
+        <input type="text" name="telegram" placeholder="@nickname">
+      </label>
+
+      <label class="auth-modal__field">
+        <span>Пароль</span>
+        <input type="password" name="password" placeholder="Минимум 6 символов" required>
+      </label>
+
+      <button class="auth-modal__submit" type="submit">Создать аккаунт</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" data-js-toast data-type="success">
+  <strong data-js-toast-title>Atlant Gym</strong>
+  <p data-js-toast-text></p>
+</div>

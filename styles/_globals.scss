@@ -1,0 +1,119 @@
+@use 'helpers' as *;
+
+html {
+  &.is-lock {
+    overflow: hidden;
+  }
+}
+
+body {
+  @include fluid-text(18, 15);
+
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-base);
+  letter-spacing: 0.02em;
+  color: var(--color-light);
+  background-color: var(--color-white);
+  background-image:
+    radial-gradient(circle at top right, rgba(140, 229, 109, 0.18), transparent 28%),
+    radial-gradient(circle at left center, rgba(228, 215, 197, 0.45), transparent 32%);
+  overflow-x: hidden;
+   user-select: none;
+
+  main {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  h1, .h1,
+  h2, .h2,
+  h3, .h3 {
+    font-family: var(--font-family-accent);
+    font-weight: 500;
+  }
+
+  h4, .h4,
+  h5, .h5 {
+    font-weight: 600;
+  }
+
+  h1, .h1 {
+    @include fluid-text(64, 34);
+    line-height: 1.02;
+    color: var(--color-dark);
+  }
+
+  h2, .h2 {
+    @include fluid-text(48, 28);
+    line-height: 1.08;
+    color: var(--color-dark);
+  }
+
+  h3, .h3 {
+    @include fluid-text(30, 22);
+    line-height: 1.15;
+    color: var(--color-light);
+  }
+
+  h4, .h4 {
+    @include fluid-text(21, 17);
+    color: var(--color-light);
+  }
+
+  h5, .h5 {
+    @include fluid-text(18, 16);
+    color: var(--color-light);
+  }
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+  transition-duration: var(--transition-duration);
+}
+
+a {
+  color: inherit;
+
+  @include hover {
+    color: var(--color-green-dark);
+  }
+
+  &[class] {
+    text-decoration: none;
+  }
+}
+
+:focus-visible {
+  outline: rem(2) dashed var(--color-green-dark);
+  outline-offset: rem(4);
+  transition-duration: 0s !important;
+}
+
+a,
+button {
+  &[aria-label] {
+    position: relative;
+
+    &::before {
+      @include abs-center;
+      @include square(rem(44));
+
+      content: '';
+    }
+  }
+}
+
+p {
+  color: var(--color-silver);
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

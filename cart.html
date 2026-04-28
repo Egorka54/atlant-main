@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина Atlant Gym: список выбранных абонементов, очистка корзины и оформление заказа.">
+    <title>Корзина — Atlant Gym</title>
+    <link rel="icon" href="./icons/link-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles/main.css">
+  </head>
+  <body data-page="cart">
+    <div data-js-layout="header"></div>
+
+    <main class="page page--cart">
+      <section class="page-hero page-hero--cart">
+        <div class="page-hero__inner">
+          <p class="section-tag">Корзина</p>
+          <h1>Список выбранных абонементов и оформление заказа</h1>
+          <p>Гость может изучить структуру корзины, а зарегистрированный пользователь — завершить оформление заказа с автоматическим переносом контактных данных в JSON-базу проекта.</p>
+        </div>
+      </section>
+
+      <section class="cart-page" data-js-cart-page>
+        <div class="cart-page__inner">
+          <div class="cart-page__list" data-js-cart-list></div>
+
+          <aside class="cart-page__summary">
+            <h2>Итог заказа</h2>
+            <p class="cart-page__status" data-js-cart-status>Вы можете очищать корзину и возвращаться к выбору тарифов в любой момент.</p>
+
+            <div class="cart-page__summary-total">
+              <span>Сумма</span>
+              <strong data-js-cart-total>0 ₽</strong>
+            </div>
+
+            <div class="cart-page__summary-actions">
+              <button type="button" data-js-cart-clear>Очистить корзину</button>
+              <button type="button" data-js-cart-checkout>Оплатить</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div data-js-layout="footer"></div>
+    <div data-js-layout="system"></div>
+
+    <script src="./scripts/main.js" type="module"></script>
+  </body>
+</html>

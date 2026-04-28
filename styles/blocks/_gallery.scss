@@ -1,0 +1,117 @@
+@use '../helpers' as *;
+
+.gallery {
+  width: 100%;
+  margin-top: rem(112);
+
+  &__inner {
+    width: var(--container-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(32);
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(12);
+
+    h1,
+    h2 {
+      margin: 0;
+    }
+
+    p {
+      max-width: rem(700);
+      margin: 0;
+    }
+  }
+
+  &__slider {
+    display: flex;
+    align-items: center;
+    gap: rem(18);
+    outline: none;
+  }
+
+  &__viewport {
+    flex: 1 1 auto;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  &__track {
+    display: flex;
+    transition: transform var(--transition-duration) ease;
+  }
+
+  &__slide {
+    min-width: 100%;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    background-color: rgba(255, 255, 255, 0.92);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+
+    img {
+      width: 100%;
+      height: rem(440);
+      object-fit: cover;
+
+      @include mobile {
+        height: rem(280);
+      }
+    }
+  }
+
+  &__slide-caption {
+    padding: rem(36);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: rem(14);
+
+    h3,
+    p {
+      margin: 0;
+    }
+  }
+
+  &__nav {
+    width: rem(56);
+    height: rem(56);
+    border-radius: rem(999);
+    border: none;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    font-size: rem(22);
+
+    @include mobile {
+      width: rem(48);
+      height: rem(48);
+    }
+  }
+
+  &--company {
+    .gallery__slide img {
+      height: rem(380);
+    }
+  }
+}
+
+@media (width <= #{rem(560)}) {
+  .gallery {
+    &__slider {
+      gap: rem(10);
+    }
+
+    &__nav {
+      flex-shrink: 0;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Панель администратора Atlant Gym: управление пользователями и новостями компании.">
+    <title>Админ-панель — Atlant Gym</title>
+    <link rel="icon" href="./icons/link-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles/main.css">
+  </head>
+  <body data-page="admin">
+    <div data-js-layout="header"></div>
+
+    <main class="page page--admin">
+      <section class="page-hero page-hero--admin">
+        <div class="page-hero__inner">
+          <p class="section-tag">Администратор</p>
+          <h1>Управление данными пользователей и новостной лентой</h1>
+          <p>По ТЗ администратор может вручную регистрировать новых пользователей, удалять записи и обновлять раздел новостей на странице «О компании».</p>
+        </div>
+      </section>
+
+      <section class="admin-page" data-js-admin-page>
+        <div class="admin-page__inner">
+          <div class="admin-page__guard" data-js-admin-guard>
+            <h2>Доступ закрыт</h2>
+            <p>Для входа в панель нужен аккаунт администратора. Используйте демо-данные из футера: <strong>admin@atlant.local / admin123</strong>.</p>
+          </div>
+
+          <div class="admin-page__content visually-hidden" data-js-admin-content>
+            <div class="admin-page__grid">
+              <article class="admin-page__panel">
+                <h2>Пользователи</h2>
+                <div class="admin-page__users" data-js-admin-users></div>
+              </article>
+
+              <article class="admin-page__panel">
+                <h2>Регистрация нового пользователя</h2>
+                <form class="admin-page__form" data-js-admin-user-form>
+                  <label>
+                    <span>ФИО</span>
+                    <input type="text" name="fullName" required>
+                  </label>
+                  <label>
+                    <span>Телефон</span>
+                    <input type="tel" name="phone" required>
+                  </label>
+                  <label>
+                    <span>Email</span>
+                    <input type="email" name="email" required>
+                  </label>
+                  <label>
+                    <span>Telegram</span>
+                    <input type="text" name="telegram">
+                  </label>
+                  <label>
+                    <span>Пароль</span>
+                    <input type="password" name="password" required>
+                  </label>
+                  <label>
+                    <span>Роль</span>
+                    <select name="role">
+                      <option value="user">Пользователь</option>
+                      <option value="admin">Администратор</option>
+                    </select>
+                  </label>
+                  <button type="submit">Добавить пользователя</button>
+                </form>
+              </article>
+
+              <article class="admin-page__panel">
+                <h2>Добавить новость</h2>
+                <form class="admin-page__form" data-js-admin-news-form>
+                  <label>
+                    <span>Заголовок</span>
+                    <input type="text" name="title" required>
+                  </label>
+                  <label>
+                    <span>Категория</span>
+                    <input type="text" name="category" placeholder="Новости клуба">
+                  </label>
+                  <label>
+                    <span>Дата</span>
+                    <input type="date" name="date" required data-js-admin-news-date>
+                  </label>
+                  <p class="admin-page__field-message" data-js-admin-news-date-message></p>
+
+                  <div class="admin-page__upload" data-js-admin-upload>
+                    <span class="admin-page__upload-label">Изображение новости</span>
+                    <input class="admin-page__upload-input visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" data-js-admin-upload-input>
+
+                    <div class="admin-page__upload-dropzone" data-js-admin-upload-dropzone tabindex="0">
+                      <div class="admin-page__upload-placeholder" data-js-admin-upload-placeholder>
+                        <strong>Перетащите изображение сюда</strong>
+                        <p>Или выберите файл вручную. Поддерживаются PNG, JPG и WEBP размером до 5 МБ.</p>
+                      </div>
+
+                      <div class="admin-page__upload-preview visually-hidden" data-js-admin-upload-preview>
+                        <img class="admin-page__upload-image" src="" alt="Превью загруженного изображения" data-js-admin-upload-image>
+                        <div class="admin-page__upload-meta">
+                          <strong data-js-admin-upload-name></strong>
+                          <p>Файл будет сохранён в локальную папку <code>uploads</code> и сразу станет доступен на сайте.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="admin-page__upload-actions">
+                      <button class="admin-page__upload-button" type="button" data-js-admin-upload-trigger>Выбрать файл</button>
+                      <button class="admin-page__upload-remove visually-hidden" type="button" data-js-admin-upload-remove>Удалить</button>
+                    </div>
+                  </div>
+
+                  <label>
+                    <span>Описание</span>
+                    <textarea name="description" rows="5" required></textarea>
+                  </label>
+                  <button type="submit">Опубликовать новость</button>
+                </form>
+              </article>
+
+              <article class="admin-page__panel">
+                <h2>Последние новости</h2>
+                <div class="admin-page__news" data-js-admin-news-list></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-js-layout="footer"></div>
+    <div data-js-layout="system"></div>
+
+    <script src="./scripts/main.js" type="module"></script>
+  </body>
+</html>
